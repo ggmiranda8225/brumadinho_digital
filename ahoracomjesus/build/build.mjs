@@ -51,7 +51,7 @@ function limparOracao(html) {
 }
 
 /* ---------- peças compartilhadas ---------- */
-const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#D6A84F"/><rect x="17.5" y="7" width="5" height="26" rx="2.5" fill="#1F3A5F"/><rect x="10" y="14" width="20" height="5" rx="2.5" fill="#1F3A5F"/></svg>`;
+const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FF6A3D"/><rect x="17.5" y="7" width="5" height="26" rx="2.5" fill="#2B1A5C"/><rect x="10" y="14" width="20" height="5" rx="2.5" fill="#2B1A5C"/></svg>`;
 const ARROW = `<svg class="cta__arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36 L36 12 M16 12 H36 V32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const NAV = [['devocionais.html', 'Devocionais'], ['oracoes.html', 'Orações'], ['salmos.html', 'Salmos'], ['versiculos.html', 'Versículos'], ['ebooks.html', 'eBook 365 Dias'], ['jogo-biblico.html', 'Jogo bíblico']];
@@ -72,11 +72,11 @@ const CREDITS = fs.existsSync(path.join(__dirname, 'credits.html')) ? fs.readFil
 function footer(root) {
   return `<footer class="footer">
   <svg class="footer__mark" viewBox="0 0 1200 300" role="img" aria-label="A Hora com Jesus">
-    <circle cx="150" cy="150" r="150" fill="#D6A84F"/>
-    <rect x="124" y="52" width="52" height="206" rx="26" fill="#1F3A5F"/>
-    <rect x="62" y="104" width="176" height="52" rx="26" fill="#1F3A5F"/>
-    <text x="340" y="140" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="150" letter-spacing="-4" fill="#FFF8EC">A Hora</text>
-    <text x="340" y="290" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="150" letter-spacing="-4" fill="#D6A84F">com Jesus</text>
+    <circle cx="150" cy="150" r="150" fill="#FF6A3D"/>
+    <rect x="124" y="52" width="52" height="206" rx="26" fill="#2B1A5C"/>
+    <rect x="62" y="104" width="176" height="52" rx="26" fill="#2B1A5C"/>
+    <text x="340" y="140" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="-4" fill="#F2EFFB">A Hora</text>
+    <text x="340" y="290" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="-4" fill="#FF6A3D">com Jesus</text>
   </svg>
   <div class="footer__cols">
     <div class="footer__links">
@@ -125,7 +125,7 @@ function head({ root, title, desc, path: p, type = 'website', extra = '' }) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canon}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#1F3A5F">
+<meta name="theme-color" content="#2B1A5C">
 <meta property="og:site_name" content="A Hora com Jesus">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="${type}">
@@ -137,8 +137,8 @@ function head({ root, title, desc, path: p, type = 'website', extra = '' }) {
 <meta name="google-adsense-account" content="${ADSENSE}">
 <link rel="icon" type="image/svg+xml" href="${root}assets/img/favicon.svg">
 <link rel="apple-touch-icon" href="${root}assets/img/apple-touch-icon.png">
-<link rel="preload" href="${root}assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/css/site.css?v=${BUILD_DATE}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>
 ${extra}
@@ -688,7 +688,7 @@ ${phead({ root: '/', current: '', h1: 'Página não encontrada', lead: 'O endere
 const css = fs.readFileSync(path.join(SRC, 'fonts/fonts.css'), 'utf8').replace(/url\(([^)]+)\)/g, 'url(../fonts/$1)') + fs.readFileSync(path.join(SRC, 'css/site.css'), 'utf8');
 write('assets/css/site.css', css);
 copyDir(path.join(SRC, 'js'), path.join(DIST, 'assets/js'));
-for (const f of ['cormorant.woff2', 'nunito.woff2']) { fs.mkdirSync(path.join(DIST, 'assets/fonts'), { recursive: true }); fs.copyFileSync(path.join(SRC, 'fonts', f), path.join(DIST, 'assets/fonts', f)); }
+for (const f of ['bricolage.woff2', 'instrument.woff2']) { fs.mkdirSync(path.join(DIST, 'assets/fonts'), { recursive: true }); fs.copyFileSync(path.join(SRC, 'fonts', f), path.join(DIST, 'assets/fonts', f)); }
 if (fs.existsSync(path.join(SRC, 'img'))) copyDir(path.join(SRC, 'img'), path.join(DIST, 'assets/img'));
 
 const dataJs = 'window.AHCJ=' + JSON.stringify({

@@ -1,22 +1,22 @@
 /* A Hora com Jesus — design system
    Ideia: "a hora" vira um círculo (sol/relógio) que percorre a página:
    o círculo gigante do início, a máscara das fotos, o botão, o marcador das listas.
-   Cores e fontes: as da marca (azul, dourado, creme / Cormorant + Nunito Sans). */
+   Visual 2: violeta profundo, coral (nascer do sol) e névoa lilás / Bricolage Grotesque + Instrument Sans. */
 
 :root {
-  --navy: #1F3A5F;
-  --night: #0d1f36;
-  --ink: #14253d;
-  --gold: #D6A84F;
-  --gold-soft: #e8c070;
-  --gold-ink: #7a5712;      /* dourado legível sobre creme */
-  --cream: #FFF8EC;
-  --cream-2: #F5EDDA;
+  --navy: #2B1A5C;
+  --night: #0F0A1F;
+  --ink: #170F2E;
+  --gold: #FF6A3D;
+  --gold-soft: #FF9B78;
+  --gold-ink: #B3300C;      /* dourado legível sobre creme */
+  --cream: #F2EFFB;
+  --cream-2: #E3DDF6;
   --white: #FFFFFF;
-  --muted: #3f5068;         /* texto secundário, contraste >= 7:1 sobre o creme */
+  --muted: #4A4070;         /* texto secundário, contraste >= 7:1 sobre o creme */
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-text: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-text: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
   /* cinco tamanhos */
   --s-display: clamp(60px, 8.4vw, 132px);
@@ -62,7 +62,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- tipografia ---------- */
-h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 0.98; margin: 0; color: inherit; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.04em; line-height: 0.98; margin: 0; color: inherit; text-wrap: balance; }
 h1 { font-size: var(--s-display); letter-spacing: -0.035em; line-height: 0.9; }
 h2 { font-size: var(--s-h2); }
 h3 { font-size: var(--s-h3); line-height: 1.05; letter-spacing: -0.01em; }
@@ -127,7 +127,7 @@ p { margin: 0; }
 /* ---------- hero: o círculo gigante ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; background: var(--ground); color: var(--on-ground); transition: background-color .6s, color .6s; }
 .hero[data-turno="noite"] { --ground: var(--night); --on-ground: var(--cream); --sun: var(--cream-2); --on-sun: var(--night); }
-.hero[data-turno="tarde"] { --ground: #f3e3c0; --sun: var(--gold); }
+.hero[data-turno="tarde"] { --ground: #FFD9C6; --sun: var(--gold); }
 .hero .nav { position: relative; z-index: 5; }
 .hero__sun {
   position: absolute; z-index: 1; border-radius: 50%; background: var(--sun); color: var(--on-sun);
@@ -182,7 +182,7 @@ p { margin: 0; }
 .menu a:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .menu b { font-size: 18px; display: block; line-height: 1.25; }
 .menu p { font-size: 16px; color: var(--muted); max-width: 40ch; margin-top: 4px; }
-.field--night .menu p, .field--navy .menu p { color: #d7dfec; }
+.field--night .menu p, .field--navy .menu p { color: #d9d3ee; }
 .menu--solo { grid-template-columns: 1fr; max-width: 760px; }
 
 /* ---------- salmos ---------- */
@@ -252,7 +252,7 @@ p { margin: 0; }
 .footer a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .footer h3 { font-family: var(--font-text); font-size: 17px; font-weight: 700; letter-spacing: 0; margin-bottom: 14px; color: var(--gold-soft); }
 .footer__last { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 64px; }
-.footer__note { font-size: 16px; max-width: 64ch; color: #cfd8e6; margin-top: 40px; }
+.footer__note { font-size: 16px; max-width: 64ch; color: #d0c9ea; margin-top: 40px; }
 .footer .btn { min-height: 46px; padding: 0 22px; font-size: 15px; }
 
 /* ---------- cabeçalho das páginas internas ---------- */
