@@ -1,0 +1,6 @@
+# Pasta privada: guarda os cadastros e mensagens recebidos. Nunca deve ser pública.
+Require all denied
+<IfModule !mod_authz_core.c>
+Order allow,deny
+Deny from all
+</IfModule>
